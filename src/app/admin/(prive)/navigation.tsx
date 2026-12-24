@@ -14,7 +14,7 @@ export function NavigationAdmin() {
   const chemin = usePathname();
   return (
     <nav aria-label="Gestion" className="order-last -mx-5 w-screen overflow-x-auto px-5 lg:order-none lg:mx-0 lg:w-auto lg:px-0">
-      <ul className="flex gap-6">
+      <ul className="flex justify-between gap-3 text-[0.9375rem] lg:justify-start lg:gap-6 lg:text-base">
         {LIENS.map(({ href, nom }) => {
           const actif = href === "/admin" ? chemin === href : chemin.startsWith(href);
           return (

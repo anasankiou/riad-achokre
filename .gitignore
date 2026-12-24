@@ -44,3 +44,5 @@ next-env.d.ts
 # base locale de développement
 /.data/
 .neon
+
+.vercel
