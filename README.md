@@ -19,10 +19,12 @@ Sans `DATABASE_URL`, une base Postgres embarquée est créée dans `.data/` avec
 
 ## Mettre en ligne
 
-1. Créer une base Postgres sur Neon et copier son adresse dans `DATABASE_URL` (`.env.local`).
-2. `npm run db:preparer` crée les tables et ajoute le catalogue de démonstration si la base est vide.
-3. Sur Vercel, ajouter `DATABASE_URL`, `ADMIN_MOT_DE_PASSE` et `SESSION_SECRET`, puis déployer.
-4. Quand les vrais produits sont saisis, cocher « Site ouvert au public » dans les réglages. Avant cela, le site reste invisible pour Google.
+Le site est publié par Vercel, projet `riad-achokre`. Chaque envoi sur la branche `main` de GitHub le met à jour automatiquement ; les autres branches donnent un aperçu, relié à la même base de données que le site.
+
+- Variables du projet : `DATABASE_URL`, `ADMIN_MOT_DE_PASSE` et `SESSION_SECRET`. Après une modification, il faut republier le site.
+- Base de données : Neon, `riad-achokre-db`, accessible depuis l'onglet Storage de Vercel.
+- Nouvelle base, ou migration après un changement de `src/db/schema.ts` : mettre l'adresse de la base dans `DATABASE_URL` (`.env.local`), lancer `npm run db:preparer`, puis retirer cette ligne pour ne pas travailler en local sur les données réelles.
+- Quand les vrais produits sont saisis, cocher « Site ouvert au public » dans les réglages. Avant cela, le site reste invisible pour Google.
 
 ## Commandes utiles
 
