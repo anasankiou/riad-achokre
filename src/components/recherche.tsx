@@ -76,7 +76,7 @@ export function Recherche({ className = "" }: { className?: string }) {
               <ul>
                 {resultats.slice(0, SUGGESTIONS).map((p) => (
                   <li key={p.id}>
-                    <Link href={`/produit/${p.slug}`} onClick={() => setOuvert(false)} className="flex items-center gap-3 px-3 py-2 hover:bg-brume focus-visible:bg-brume">
+                    <Link href={`/produit/${p.slug}`} onClick={() => { setOuvert(false); setTexte(""); }} className="flex items-center gap-3 px-3 py-2 hover:bg-brume focus-visible:bg-brume">
                       <span className="h-12 w-10 shrink-0"><Visuel produit={p} /></span>
                       <span className="min-w-0 grow text-sm">
                         <span className="block text-xs font-bold text-doux">{p.marque}</span>

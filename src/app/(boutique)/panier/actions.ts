@@ -14,8 +14,8 @@ export type ResultatCommande =
   | { ok: false; erreurs: Record<string, string> }
   | { ok: false; indisponibles: number[] };
 
-// Sans 0/O, 1/I/L : une référence se dicte facilement au téléphone.
-const ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+// Sans caractères ambigus (0/O, 1/I/L) ni voyelles, pour ne jamais former un mot.
+const ALPHABET = "23456789BCDFGHJKMNPQRSTVWXZ";
 const nouvelleReference = () => `RA-${Array.from({ length: 5 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("")}`;
 
 export async function passerCommande(demande: DemandeCommande): Promise<ResultatCommande> {

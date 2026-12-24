@@ -65,6 +65,11 @@ export function PagePanier({ livraisonActive, infoLivraison, telephone }: Props)
     });
   }
 
+  function effacerErreur(e: FormEvent<HTMLFormElement>) {
+    const { name } = e.target as HTMLInputElement;
+    if (erreurs[name]) setErreurs((e) => Object.fromEntries(Object.entries(e).filter(([champ]) => champ !== name)));
+  }
+
   return (
     <div className="conteneur min-h-[60vh]">
       <h1 className="pb-2 pt-8 text-2xl lg:pt-12 lg:text-3xl">Votre panier</h1>
@@ -86,7 +91,7 @@ export function PagePanier({ livraisonActive, infoLivraison, telephone }: Props)
               <p className="text-xl font-extrabold text-vert">{formaterPrix(total)}</p>
             </div>
           </div>
-          <form ref={formulaire} onSubmit={envoyer} noValidate className="self-start bg-brume p-5 sm:p-8 max-sm:-mx-5">
+          <form ref={formulaire} onSubmit={envoyer} onInput={effacerErreur} noValidate className="self-start bg-brume p-5 sm:p-8 max-sm:-mx-5">
             <h2 className="text-xl">Vos coordonnées</h2>
             <p className="mt-1 text-sm text-doux">Elles servent uniquement à préparer votre commande.</p>
             <div className="mt-5 space-y-4">

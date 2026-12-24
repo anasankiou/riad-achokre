@@ -2,7 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { and, asc, eq, like, notInArray } from "drizzle-orm";
-import { updateTag } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb, type Db } from "@/db";
@@ -35,12 +35,14 @@ export async function changerStatut(id: number, statut: Statut) {
   await exigerAdmin();
   const db = await getDb();
   await db.update(commandes).set({ statut: z.enum(STATUTS).parse(statut) }).where(eq(commandes.id, entier(id)));
+  refresh();
 }
 
 export async function supprimerCommande(id: number) {
   await exigerAdmin();
   const db = await getDb();
   await db.delete(commandes).where(eq(commandes.id, entier(id)));
+  refresh();
 }
 
 // ---------- Produits
